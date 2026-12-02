@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>MSN Messenger — Üç Ali</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="simge-512.png">
+<meta name="theme-color" content="#0a54c4">
 <style>
   :root { --mavi1: #dfeaf7; --koyu: #1d4f91; --kenar: #7f9db9; }
   * { box-sizing: border-box; }
@@ -326,6 +330,7 @@ $('metin').addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey && !matchMedia('(max-width: 640px)').matches) { e.preventDefault(); gonder(); }
 });
 $('gonderBtn').onclick = gonder;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (matchMedia('(max-width: 640px)').matches) $('metin').placeholder = 'Bir şey yaz...';
 let sonTitret = 0;
 $('titretBtn').onclick = () => {

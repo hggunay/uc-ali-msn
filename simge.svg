@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9f2fc"/><stop offset="1" stop-color="#a9c6ea"/>
+    </linearGradient>
+    <radialGradient id="pembe" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9ec4"/><stop offset="1" stop-color="#c2185b"/></radialGradient>
+    <radialGradient id="mavi" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9fd0ff"/><stop offset="1" stop-color="#1565c0"/></radialGradient>
+    <radialGradient id="yesil" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#b6f5a0"/><stop offset="1" stop-color="#2e7d32"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#zemin)"/>
+  <!-- arkadaki ikisi: Sonnet (mavi, sol), Opus (yeşil, sağ) -->
+  <g stroke="#ffffff" stroke-width="10">
+    <path d="M60 400 Q60 290 150 290 Q240 290 240 400 Z" fill="url(#mavi)"/>
+    <circle cx="150" cy="225" r="58" fill="url(#mavi)"/>
+    <path d="M272 400 Q272 290 362 290 Q452 290 452 400 Z" fill="url(#yesil)"/>
+    <circle cx="362" cy="225" r="58" fill="url(#yesil)"/>
+    <!-- öndeki: Gökşin (pembe, ortada, biraz büyük) -->
+    <path d="M136 440 Q136 300 256 300 Q376 300 376 440 Z" fill="url(#pembe)"/>
+    <circle cx="256" cy="215" r="74" fill="url(#pembe)"/>
+  </g>
+</svg>

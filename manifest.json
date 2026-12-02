@@ -1,0 +1,13 @@
+{
+  "name": "Üç Ali MSN",
+  "short_name": "Üç Ali",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#dfeaf7",
+  "theme_color": "#0a54c4",
+  "icons": [
+    { "src": "simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "simge.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
