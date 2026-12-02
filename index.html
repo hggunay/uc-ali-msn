@@ -397,6 +397,8 @@ $('cikisBtn').onclick = () => { if (auth.currentUser) signOut(auth); };
 
 let basladi = false;
 onAuthStateChanged(auth, async user => {
+  // Oturum kapanınca dinleyiciler izin kaybedip ölüyor; temiz başlangıç için sayfayı yenile
+  if (!user && basladi) { location.reload(); return; }
   if (!user) { girisGoster('Sohbete girmek için oturum aç.', true); return; }
   girisGoster('Bağlanıyor...', false);
   try {
