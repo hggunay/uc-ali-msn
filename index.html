@@ -46,9 +46,9 @@
   .kisi .ad { font-weight: bold; }
   .kisi .durum { color: #666; font-style: italic; font-size: 11px; }
   .kisi .yaz { color: #888; font-size: 11px; }
-  .sohbet { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .sohbet { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
   .kime { padding: 6px 10px; border-bottom: 1px solid var(--kenar); background: #f4f8fd; color: #333; }
-  .akis { flex: 1; overflow-y: auto; padding: 10px 12px; background: #fff; }
+  .akis { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 10px 12px; background: #fff; }
   .m { margin: 0 0 8px; line-height: 1.45; word-wrap: break-word; }
   .m .kimden { color: #555; }
   .m .metin { padding-left: 14px; display: block; white-space: pre-wrap; }
@@ -99,7 +99,8 @@
 
   /* Telefon: kişiler üstte tek satır, pencere tam ekran */
   @media (max-width: 640px) {
-    body { align-items: stretch; }
+    body { align-items: stretch; overflow: hidden; }
+    .govde { min-height: 0; }
     .pencere { width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; border: none; }
     .govde { flex-direction: column; }
     .kisiler { width: auto; border-right: none; border-bottom: 1px solid var(--kenar); padding: 4px 8px;
@@ -325,6 +326,7 @@ $('metin').addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey && !matchMedia('(max-width: 640px)').matches) { e.preventDefault(); gonder(); }
 });
 $('gonderBtn').onclick = gonder;
+if (matchMedia('(max-width: 640px)').matches) $('metin').placeholder = 'Bir şey yaz...';
 let sonTitret = 0;
 $('titretBtn').onclick = () => {
   // Eski MSN gibi: arka arkaya titreşim yok (yanlışlıkla üst üste basılınca da tek gider)
