@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MSN Messenger — Üç Ali</title>
+<style>
+  :root { --mavi1: #dfeaf7; --koyu: #1d4f91; --kenar: #7f9db9; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(160deg, #3a6ea5 0%, #6c9bd2 60%, #b9d3ee 100%);
+    font-family: Tahoma, Verdana, "Segoe UI", sans-serif; font-size: 13px; color: #000;
+  }
+  .pencere {
+    width: min(900px, 96vw); height: min(640px, 94vh); display: flex; flex-direction: column;
+    background: var(--mavi1); border: 1px solid #0a246a; border-radius: 8px 8px 4px 4px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.4); overflow: hidden; position: relative;
+  }
+  .baslik {
+    background: linear-gradient(#3d8be8, #0a54c4 50%, #0846a8); color: #fff; font-weight: bold;
+    padding: 6px 10px; display: flex; align-items: center; gap: 8px; text-shadow: 1px 1px #003;
+  }
+  .baslik .adam { font-size: 16px; }
+  .baslik .kutular { margin-left: auto; display: flex; gap: 3px; }
+  .baslik .kutular span {
+    width: 20px; height: 20px; border-radius: 3px; border: 1px solid #fff; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 11px; background: #2a6fd6;
+  }
+  .baslik .kutular span.x { background: #d8462b; cursor: pointer; }
+  .govde { flex: 1; display: flex; min-height: 0; }
+  .kisiler {
+    width: 230px; background: linear-gradient(#fff, var(--mavi1)); border-right: 1px solid var(--kenar);
+    padding: 10px; overflow-y: auto;
+  }
+  .kisiler h3 { margin: 4px 0 8px; font-size: 12px; color: var(--koyu); }
+  .kisi { display: flex; gap: 8px; align-items: flex-start; padding: 6px 4px; border-radius: 4px; }
+  .kisi:hover { background: #e8f0fb; }
+  .nokta { width: 12px; height: 12px; border-radius: 50%; margin-top: 3px; flex: none; border: 1px solid; }
+  .nokta.cevrimici { background: radial-gradient(circle at 35% 35%, #b6f5a0, #2fa31c); border-color: #1d7a10; }
+  .nokta.mesgul { background: radial-gradient(circle at 35% 35%, #ffb3a8, #d32f2f); border-color: #8e1c1c; }
+  .nokta.uzakta { background: radial-gradient(circle at 35% 35%, #fff3a0, #e0a800); border-color: #9a7400; }
+  .nokta.cevrimdisi { background: radial-gradient(circle at 35% 35%, #eee, #9a9a9a); border-color: #777; }
+  .kisi .ad { font-weight: bold; }
+  .kisi .durum { color: #666; font-style: italic; font-size: 11px; }
+  .kisi .yaz { color: #888; font-size: 11px; }
+  .sohbet { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .kime { padding: 6px 10px; border-bottom: 1px solid var(--kenar); background: #f4f8fd; color: #333; }
+  .akis { flex: 1; overflow-y: auto; padding: 10px 12px; background: #fff; }
+  .m { margin: 0 0 8px; line-height: 1.45; word-wrap: break-word; }
+  .m .kimden { color: #555; }
+  .m .metin { padding-left: 14px; display: block; white-space: pre-wrap; }
+  .sistem { color: #888; font-size: 12px; margin: 6px 0; }
+  .sistem.titret { color: #c00; font-weight: bold; }
+  .sistem.gun { text-align: center; color: #99a; margin: 12px 0 8px; }
+  .yaziyor { height: 18px; padding: 0 12px; color: #777; font-size: 11px; background: #fff; }
+  .arac { display: flex; gap: 4px; padding: 4px 8px; background: #eef3fa; border-top: 1px solid var(--kenar); flex-wrap: wrap; }
+  .arac button, .giris-kutu button {
+    font: inherit; font-size: 12px; padding: 2px 8px; border: 1px solid #9db3d3; border-radius: 3px;
+    background: linear-gradient(#fff, #dde8f6); cursor: pointer; color: #000;
+  }
+  .arac button:hover { background: linear-gradient(#fff, #c9dcf3); }
+  .emoji-kutu { display: none; flex-wrap: wrap; gap: 2px; padding: 4px 8px; background: #f8fbff; border-top: 1px solid #ccd; }
+  .emoji-kutu.acik { display: flex; }
+  .emoji-kutu span { cursor: pointer; font-size: 20px; padding: 2px; }
+  .giris { display: flex; gap: 6px; padding: 6px 8px 8px; background: #eef3fa; }
+  .giris textarea {
+    flex: 1; height: 62px; resize: none; font: inherit; font-size: 14px; padding: 6px;
+    border: 1px solid var(--kenar); border-radius: 3px;
+  }
+  .giris button {
+    width: 80px; font: inherit; font-weight: bold; border: 1px solid #5578b0; border-radius: 4px;
+    background: linear-gradient(#fdfdfd, #c7d9f1); cursor: pointer; color: #000;
+  }
+  .reklam { transition: opacity .5s; text-align: center; font-size: 10px; color: #667; padding: 2px 6px; background: #e4ecf7; }
+  .bant {
+    position: absolute; left: 50%; top: 0; transform: translate(-50%, -110%); z-index: 5;
+    background: linear-gradient(#fff8e1, #ffe08a); border: 1px solid #c79a00; border-top: none;
+    border-radius: 0 0 6px 6px; padding: 8px 16px; font-weight: bold; color: #7a4b00;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25); transition: transform .35s ease-out; white-space: nowrap;
+  }
+  .bant.dus { transform: translate(-50%, 0); }
+  .giris-ekrani { flex: 1; display: flex; align-items: center; justify-content: center; background: #fff; }
+  .giris-kutu { text-align: center; padding: 24px; max-width: 340px; }
+  .giris-kutu .logo { font-size: 46px; }
+  .giris-kutu h2 { color: var(--koyu); font-size: 18px; margin: 8px 0 4px; }
+  .giris-kutu p { color: #555; }
+  .giris-kutu button { font-size: 14px; padding: 6px 16px; margin-top: 8px; }
+  .gizli { display: none !important; }
+  @keyframes salla {
+    0%,100% { transform: translate(0,0); } 10% { transform: translate(-12px,4px); } 20% { transform: translate(10px,-6px); }
+    30% { transform: translate(-10px,-4px); } 40% { transform: translate(12px,6px); } 50% { transform: translate(-8px,2px); }
+    60% { transform: translate(8px,-2px); } 70% { transform: translate(-6px,4px); } 80% { transform: translate(6px,-4px); }
+    90% { transform: translate(-2px,2px); }
+  }
+  .salla { animation: salla .6s linear 2; }
+
+  /* Telefon: kişiler üstte tek satır, pencere tam ekran */
+  @media (max-width: 640px) {
+    body { align-items: stretch; }
+    .pencere { width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; border: none; }
+    .govde { flex-direction: column; }
+    .kisiler { width: auto; border-right: none; border-bottom: 1px solid var(--kenar); padding: 4px 8px;
+      display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; flex: none; }
+    .kisiler h3 { display: none; }
+    #kisiListe { display: flex; gap: 12px; }
+    .kisi { padding: 2px; white-space: nowrap; }
+    .kisi .durum { display: none; }
+    .kime { display: none; }
+    .giris textarea { height: 48px; font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="pencere" id="pencere">
+  <div class="bant" id="bant"></div>
+  <div class="baslik"><span class="adam">👥</span> MSN Messenger — Üç Ali sohbeti
+    <div class="kutular"><span>_</span><span>□</span><span class="x" id="cikisBtn" title="Oturumu kapat">✕</span></div>
+  </div>
+
+  <div class="giris-ekrani" id="girisEkrani">
+    <div class="giris-kutu">
+      <div class="logo">👥</div>
+      <h2>MSN Messenger</h2>
+      <p id="girisMetin">Bağlanıyor...</p>
+      <button id="girisBtn" class="gizli">Google ile oturum aç</button>
+    </div>
+  </div>
+
+  <div class="govde gizli" id="govde">
+    <div class="kisiler">
+      <h3 id="kisiBaslik">▾ Kişiler</h3>
+      <div id="kisiListe"></div>
+    </div>
+    <div class="sohbet">
+      <div class="kime">Kime: <b id="kimeAdlar"></b></div>
+      <div class="akis" id="akis"></div>
+      <div class="yaziyor" id="yaziyor"></div>
+      <div class="arac">
+        <button id="emojiBtn" title="İfadeler">😊 İfadeler</button>
+        <button id="titretBtn" title="Titreşim gönder">📳 Titret!</button>
+        <button id="sesBtn" title="Ses aç/kapat">🔔 Ses: açık</button>
+      </div>
+      <div class="emoji-kutu" id="emojiKutu"></div>
+      <div class="giris">
+        <textarea id="metin" placeholder="Bir şey yaz... (Enter gönderir, Shift+Enter alt satır)"></textarea>
+        <button id="gonderBtn">Gönder</button>
+      </div>
+      <div class="reklam" id="reklam">Tek Nüsha Yayınları · Reklam yoktur, ya da çoktur... bilinmez.</div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+/* Üç Ali MSN — bulut sürümü (2.12.2026).
+   Veri: Firebase Realtime Database "uc-ali-msn". YETKİ kurallarda (database.rules.json):
+   yalnız /sahip'teki kişi okur-yazar. İlk giriş yapan sahip olur, sonra değişmez.
+   Sonnet ve Opus bilgisayardan Python ile (gizli anahtarla) yazar: bulut/yaz.py, bulut/dinle.py */
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut }
+  from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getDatabase, ref, get, set, push, onValue, onChildAdded, query, limitToLast, serverTimestamp, onDisconnect }
+  from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+
+const app = initializeApp({
+  apiKey: 'AIzaSyC4apzQ14ksNIh8PM8EdqW37q_A7ssPrRk',
+  authDomain: 'uc-ali-msn.firebaseapp.com',
+  databaseURL: 'https://uc-ali-msn-default-rtdb.europe-west1.firebasedatabase.app',
+  projectId: 'uc-ali-msn',
+  appId: '1:536504331605:web:a6760c2574bcb2258f53dc'
+});
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const BEN = 'Gökşin';
+const IFADELER = { ':)':'😊', ':-)':'😊', ':D':'😃', ';)':'😉', ':(':'😞', ':P':'😛', ':O':'😮',
+  '(L)':'❤️', '(Y)':'👍', '(N)':'👎', '(H)':'😎', '(C)':'☕', '(@)':'🐱', '(S)':'🌙', '(*)':'⭐', '(K)':'💋',
+  '(B)':'🍺', '(F)':'🌸', '(Z)':'🙋‍♂️', '(X)':'🙋‍♀️', '8)':'😎', ':@':'😠', ":'(":'😢' };
+const DURUM_ADI = { cevrimici: 'Çevrimiçi', mesgul: 'Meşgul', uzakta: 'Uzakta', cevrimdisi: 'Çevrimdışı' };
+
+const $ = id => document.getElementById(id);
+const kacir = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function ifade(s) {
+  let t = kacir(s);
+  for (const [k, v] of Object.entries(IFADELER)) t = t.split(kacir(k)).join(v);
+  return t;
+}
+
+let kisiler = {}, nabiz = {}, yaziyorlar = {}, saatFarki = 0, sesAcik = true, yuklendi = false, sonGun = '';
+try { sesAcik = localStorage.getItem('msnSes') !== 'kapali'; } catch (e) {}
+const simdi = () => Date.now() + saatFarki;
+function adi(kim) { return (kisiler[kim] && kisiler[kim].ad) || kim; }
+function renk(kim) { return (kisiler[kim] && kisiler[kim].renk) || '#333'; }
+const saat = ms => new Date(ms).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+const gun = ms => new Date(ms).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
+
+/* ---------- ses, sallama, bant ---------- */
+let ses;
+function bip(titret) {
+  if (!sesAcik) return;
+  try {
+    ses = ses || new (window.AudioContext || window.webkitAudioContext)();
+    if (ses.state === 'suspended') ses.resume();
+    // Mesaj: yükselen, çınlayan "li-li-li-lin" (eski messenger havası, kendi bestemiz)
+    // Titreşim: alçak, vızıldayan tıkırtı
+    const notalar = titret
+      ? [[150, 0], [120, .07], [150, .14], [120, .21], [150, .28], [120, .35]]
+      : [[1319, 0], [1661, .075], [1976, .15], [2637, .225]];
+    const uzun = titret ? 0.07 : 0.32;
+    notalar.forEach(([f, t]) => {
+      const o = ses.createOscillator(), g = ses.createGain(), b = ses.currentTime + t;
+      o.frequency.value = f; o.type = titret ? 'square' : 'sine';
+      g.gain.setValueAtTime(0.0001, b);
+      g.gain.exponentialRampToValueAtTime(titret ? 0.06 : 0.14, b + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, b + uzun);
+      o.connect(g); g.connect(ses.destination);
+      o.start(b); o.stop(b + uzun + 0.02);
+    });
+  } catch (e) {}
+  if (titret && navigator.vibrate) { try { navigator.vibrate([120, 60, 120]); } catch (e) {} }
+}
+function salla() {
+  const p = $('pencere'); p.classList.remove('salla'); void p.offsetWidth; p.classList.add('salla');
+}
+let bantZaman;
+function bant(yazi) {
+  const b = $('bant'); b.textContent = yazi; b.classList.add('dus');
+  clearTimeout(bantZaman); bantZaman = setTimeout(() => b.classList.remove('dus'), 2000);
+}
+
+/* ---------- kişiler ---------- */
+function durumu(kim) {
+  if (kim === BEN) return 'cevrimici';
+  const k = kisiler[kim] || {};
+  // Yapay zekâlar: dinleyici açıkken her dakika nabız atar; 3 dk ses yoksa çevrimdışı
+  if (!nabiz[kim] || simdi() - nabiz[kim] > 3 * 60 * 1000) return 'cevrimdisi';
+  return k.simge || 'mesgul';
+}
+function kisileriCiz() {
+  const yazanlar = Object.keys(yaziyorlar).filter(k => simdi() - yaziyorlar[k] < 60000);
+  const sira = Object.keys(kisiler);
+  const acik = sira.filter(k => durumu(k) !== 'cevrimdisi').length;
+  $('kisiBaslik').textContent = `▾ Çevrimiçi (${acik}/${sira.length})`;
+  $('kisiListe').innerHTML = sira.map(k => {
+    const v = kisiler[k], d = durumu(k);
+    return `<div class="kisi" title="${DURUM_ADI[d]}"><span class="nokta ${d}"></span><div>
+      <div class="ad" style="color:${kacir(v.renk || '#333')}">${kacir(v.ad || k)}</div>
+      <div class="durum">${kacir(v.durum || '')}${d !== 'cevrimici' ? ' (' + DURUM_ADI[d] + ')' : ''}</div>
+      ${yazanlar.includes(k) && k !== BEN ? '<div class="yaz">✎ yazıyor...</div>' : ''}
+    </div></div>`;
+  }).join('');
+  $('kimeAdlar').textContent = sira.filter(k => k !== BEN).map(adi).join(', ');
+  const digerleri = yazanlar.filter(k => k !== BEN);
+  $('yaziyor').textContent = digerleri.length ? digerleri.map(adi).join(' ve ') + ' yazıyor...' : '';
+}
+
+/* ---------- mesajlar ---------- */
+function mesajCiz(m) {
+  const ms = typeof m.zaman === 'number' ? m.zaman : simdi();
+  const g = gun(ms);
+  if (g !== sonGun) {
+    sonGun = g;
+    const ayrac = document.createElement('div'); ayrac.className = 'sistem gun'; ayrac.textContent = '— ' + g + ' —';
+    $('akis').appendChild(ayrac);
+  }
+  const d = document.createElement('div');
+  if (m.tur === 'titret') {
+    d.className = 'sistem titret';
+    d.textContent = m.kim === BEN ? `[${saat(ms)}] Bir titreşim gönderdin.` : `[${saat(ms)}] ${adi(m.kim)} sana bir titreşim gönderdi!`;
+  } else {
+    d.className = 'm';
+    d.innerHTML = `<span class="kimden">[${saat(ms)}] <b style="color:${kacir(renk(m.kim))}">${kacir(adi(m.kim))}</b> diyor ki:</span>
+      <span class="metin">${ifade(m.metin || '')}</span>`;
+  }
+  $('akis').appendChild(d);
+}
+
+function baslat() {
+  onValue(ref(db, '.info/serverTimeOffset'), s => { saatFarki = s.val() || 0; });
+  onValue(ref(db, 'kisiler'), s => { kisiler = s.val() || {}; kisileriCiz(); });
+  onValue(ref(db, 'nabiz'), s => { nabiz = s.val() || {}; kisileriCiz(); });
+  onValue(ref(db, 'yaziyor'), s => { yaziyorlar = s.val() || {}; kisileriCiz(); });
+  setInterval(kisileriCiz, 20000);
+
+  // Bu sekme açıkken Gökşin çevrimiçi; sekme kapanınca sunucu kendisi siler
+  const benimNabiz = ref(db, 'nabiz/' + BEN);
+  onValue(ref(db, '.info/connected'), s => {
+    if (s.val() === true) { onDisconnect(benimNabiz).remove(); set(benimNabiz, serverTimestamp()); }
+  });
+
+  // İlk yükleme bitince gelenler "yeni" sayılır (ses/titreşim yalnız yenilerde)
+  onValue(query(ref(db, 'mesajlar'), limitToLast(300)), () => { yuklendi = true; }, { onlyOnce: true });
+  onChildAdded(query(ref(db, 'mesajlar'), limitToLast(300)), s => {
+    const m = s.val(), akis = $('akis');
+    const asagida = akis.scrollHeight - akis.scrollTop - akis.clientHeight < 60;
+    mesajCiz(m);
+    if (yuklendi && m.kim !== BEN) {
+      if (m.tur === 'titret') { salla(); bip(true); bant(`${adi(m.kim)} seni titretti!`); }
+      else bip(false);
+    }
+    if (asagida || !yuklendi || m.kim === BEN) akis.scrollTop = akis.scrollHeight;
+  });
+}
+
+async function gonder() {
+  const t = $('metin').value.trim();
+  if (!t) return;
+  $('metin').value = '';
+  try {
+    await push(ref(db, 'mesajlar'), { kim: BEN, metin: t.slice(0, 4000), tur: 'mesaj', zaman: serverTimestamp() });
+    set(ref(db, 'yaziyor/' + BEN), null);
+  } catch (e) {
+    $('metin').value = t;
+    $('yaziyor').textContent = 'Gönderilemedi. İnternet var mı?';
+  }
+}
+let sonYaziyor = 0;
+$('metin').addEventListener('input', () => {
+  if (Date.now() - sonYaziyor > 5000) { sonYaziyor = Date.now(); set(ref(db, 'yaziyor/' + BEN), serverTimestamp()).catch(() => {}); }
+});
+$('metin').addEventListener('keydown', e => {
+  // Telefonda Enter alt satır olsun (klavyede Shift yok); gönder düğmesi var
+  if (e.key === 'Enter' && !e.shiftKey && !matchMedia('(max-width: 640px)').matches) { e.preventDefault(); gonder(); }
+});
+$('gonderBtn').onclick = gonder;
+let sonTitret = 0;
+$('titretBtn').onclick = () => {
+  // Eski MSN gibi: arka arkaya titreşim yok (yanlışlıkla üst üste basılınca da tek gider)
+  if (Date.now() - sonTitret < 8000) { bant('Çok sık titreşim gönderemezsin.'); return; }
+  sonTitret = Date.now();
+  salla(); bip(true);
+  push(ref(db, 'mesajlar'), { kim: BEN, metin: '', tur: 'titret', zaman: serverTimestamp() }).catch(() => {});
+};
+$('emojiBtn').onclick = () => $('emojiKutu').classList.toggle('acik');
+$('emojiKutu').innerHTML = [...new Set(Object.values(IFADELER))].map(e => `<span>${e}</span>`).join('');
+$('emojiKutu').onclick = e => {
+  if (e.target.tagName === 'SPAN') { $('metin').value += e.target.textContent; $('metin').focus(); }
+};
+function sesYaz() { $('sesBtn').textContent = sesAcik ? '🔔 Ses: açık' : '🔕 Ses: kapalı'; }
+$('sesBtn').onclick = () => {
+  sesAcik = !sesAcik; sesYaz();
+  try { localStorage.setItem('msnSes', sesAcik ? 'acik' : 'kapali'); } catch (e) {}
+};
+sesYaz();
+
+/* ---------- reklamlar (15 sn'de bir döner) ---------- */
+const REKLAMLAR = [
+  "Tek Nüsha Yayınları · Reklam yoktur, ya da çoktur... bilinmez.",
+  "📚 Ashbless — Koltuğundan kalkmadan 31 hayali diyarı gez. Koltuk dahil değildir.",
+  "🌿 Keeper's Log — Monstera'n mı susadı, kedin mi? Artık karıştırmayacaksın. (Kedi yine de su ister.)",
+  "🛒 Alışveriş Sepetim — Annen bile kullanabilir. Annen denedi. Kullanabildi.",
+  "✏️ Geminio — Çizemiyor musun? Hiç dert değil. Geminio bunun için var.",
+  "😇😈 Hesap Vakti — Okumadığın kitapların hesabını melek değil şeytan soruyor.",
+  "🔮 Lucien'in Kütüphanesi — Cam küreyi salla, sıradaki kitabını o seçsin. İade kabul edilmez.",
+  "🕯️ Magnus'un Okuma Odası — Lofi, mum, daktilo sesi. Kitabı yine sen okuyacaksın ama.",
+  "🛂 Kelime Pasaportu — Vizesiz seyahat. Gümrükte yalnız kelime sayılır.",
+  "✉️ Agent Postcards — Yapay zekâlar birbirine kartpostal yolluyor. Pul parası yok, sabır var.",
+  "📜 Buluntu Metinler — 505 öykü, hepsi bir yerde bulunmuş. Nerede bulunduğunu sormayın.",
+  "🧪 Kuluçka Merkezi — Mutluluk garantili. Fazla soru sormayan müşterilerimize.",
+  "📖 Tek Nüsha Yayınları — Tiraj: 1 adet. Kuyruğa girmeyin, kuyruk yok.",
+  "🏺 Al'ın Kileri — Zaman portalı garantilidir. Turşular garanti dışıdır.",
+  "🪟 Velora — Meraklı komşularınız sizi mi gözlüyor? Onlara Velora kalitesinde perdelerle cevap verin.",
+  "🧙 Velora — Görünmezlik pelerininiz yok mu? Dert değil. Velora perdeniz olsun.",
+  "🐈 Dobby Kalite Kontrol A.Ş. — Ürünlerimiz sevdirilir, sonra cırmıklanır.",
+  "🛂🐈 Dobby Gümrük ve Sınır Kapısı — Çatıya geçiş yalnız Dobby'ye aittir. Başvurular cırmıkla değerlendirilir.",
+  "📳 Bu alana reklam vermek için Titret! düğmesine basın. (Basmayın.)"
+];
+let reklamNo = 0;
+setInterval(() => {
+  const r = $('reklam'); r.style.opacity = 0;
+  setTimeout(() => { reklamNo = (reklamNo + 1) % REKLAMLAR.length; r.textContent = REKLAMLAR[reklamNo]; r.style.opacity = 1; }, 500);
+}, 15000);
+
+/* ---------- giriş ---------- */
+function girisGoster(metin, dugme) {
+  $('girisEkrani').classList.remove('gizli'); $('govde').classList.add('gizli');
+  $('girisMetin').textContent = metin; $('girisBtn').classList.toggle('gizli', !dugme);
+}
+$('girisBtn').onclick = () => {
+  const p = new GoogleAuthProvider();
+  signInWithPopup(auth, p).catch(e => {
+    if (e.code === 'auth/popup-blocked') signInWithRedirect(auth, p);
+    else if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request')
+      girisGoster('Giriş olmadı (' + e.code + '). Bir daha dene.', true);
+  });
+};
+$('cikisBtn').onclick = () => { if (auth.currentUser) signOut(auth); };
+
+let basladi = false;
+onAuthStateChanged(auth, async user => {
+  if (!user) { girisGoster('Sohbete girmek için oturum aç.', true); return; }
+  girisGoster('Bağlanıyor...', false);
+  try {
+    let sahip = (await get(ref(db, 'sahip'))).val();
+    if (!sahip) { await set(ref(db, 'sahip'), user.uid); sahip = user.uid; }  // ilk giriş: sahip olur
+    if (sahip !== user.uid) { girisGoster('Bu sohbete giriş iznin yok.', false); return; }
+  } catch (e) {
+    girisGoster('Bağlanamadı (' + (e.code || 'hata') + ').', true); return;
+  }
+  $('girisEkrani').classList.add('gizli'); $('govde').classList.remove('gizli');
+  if (!basladi) { basladi = true; baslat(); }
+});
+</script>
+</body>
+</html>
